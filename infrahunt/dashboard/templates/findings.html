@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}findings{% endblock %}
+{% block content %}
+<h1>Findings <span class="dim small">attacker-controlled · ≥2 signals or seed/known · above confidence floor</span></h1>
+<div class="card small dim">Export: <span class="mono">infrahunt export stix</span> · <span class="mono">infrahunt export csv</span>.
+Ambiguous and compromised-third-party nodes are never exported.</div>
+{% for f in findings %}
+<div class="card">
+  <div style="display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;">
+    <a class="mono" style="font-size:15px" href="/node/{{ f.id }}">{{ f.value }}</a>
+    <span class="badge">{{ f.type }}</span>
+    <span class="badge {{ f.label }}">confidence {{ "%.2f"|format(f.confidence) }} ({{ f.label }})</span>
+    <span class="badge attacker_controlled">{{ f.ownership }}</span>
+    {% if f.status == "confirmed" %}<span class="badge high">analyst-confirmed</span>{% elif f.status == "reactivated" %}<span class="badge medium">reactivated</span>{% endif %}
+    {% for a in f.actors %}<span class="badge">{{ a }}</span>{% endfor %}
+  </div>
+  <div class="small" style="margin-top:6px;">
+    <span class="dim">signals:</span> {{ f.signals|join(", ") }} ·
+    <span class="dim">methods:</span> {{ f.methods|join(", ") }} ·
+    <span class="dim">reports:</span> {% for r in f.reports %}<a class="mono" href="/reports/{{ r }}">{{ r }}</a> {% else %}—{% endfor %}
+  </div>
+  {% for e in f.evidence[:6] %}<div class="evidence">{{ e.summary }} <span class="dim">[{{ e.provider }}, {{ e.observed }}]</span></div>{% endfor %}
+</div>
+{% else %}
+<div class="card dim">No corroborated findings yet.</div>
+{% endfor %}
+{% endblock %}

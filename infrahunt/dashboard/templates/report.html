@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}report {{ report.id }}{% endblock %}
+{% block content %}
+<h1>{{ report.title }}</h1>
+<div class="card">
+  <div><span class="dim">source</span> {{ report.source }} · <span class="dim">quality</span> {{ report.score }}
+       {% if report.url %} · <a href="{{ report.url }}" target="_blank" rel="noopener">original ↗</a>{% endif %}</div>
+  <div><span class="dim">actors</span> {{ report.actors|join(", ") or "—" }}
+       · <span class="dim">families</span> {{ report.families|join(", ") or "—" }}</div>
+  <div><span class="dim">ATT&CK</span> <span class="mono small">{{ report.attack_ids|join(" ") or "—" }}</span></div>
+  <div class="small dim">extracted {{ report.extracted or "no" }} · triaged {{ report.triaged or "no" }}</div>
+</div>
+
+<h2>Seeds (triage decisions with rationale)</h2>
+<table>
+<tr><th>decision</th><th>type</th><th>value</th><th>role</th><th>actor</th><th>conf</th><th>rationale</th></tr>
+{% for s in seeds %}
+<tr>
+  <td><span class="badge {{ s.decision }}">{{ s.decision }}</span></td>
+  <td class="small">{{ s.type }}</td>
+  <td class="mono"><a href="/node/{{ s.type }}:{{ s.value }}">{{ s.value }}</a></td>
+  <td class="small">{{ s.role }}</td>
+  <td class="small">{{ s.actor or "—" }}</td>
+  <td>{{ "%.2f"|format(s.confidence) }}</td>
+  <td class="small dim">{{ s.rationale }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Infrastructure discovered from this report's seeds</h2>
+{% if not discovered %}<div class="card dim">Nothing corroborated yet — run <span class="mono">infrahunt run --report {{ report.id }}</span> (or the leads are still single-signal; see <a href="/leads">Leads</a>).</div>{% endif %}
+<table>
+<tr><th>node</th><th>ownership</th><th>status</th><th>confidence</th><th>last seen</th></tr>
+{% for n in discovered %}
+<tr>
+  <td class="mono"><a href="/node/{{ n.id }}">{{ n.value }}</a> <span class="small dim">({{ n.type }})</span></td>
+  <td><span class="badge {{ n.ownership }}">{{ n.ownership }}</span></td>
+  <td>{{ n.status }}</td>
+  <td><span class="badge {{ n.label }}">{{ "%.2f"|format(n.confidence) }} {{ n.label }}</span></td>
+  <td class="small dim">{{ n.last_seen }}</td>
+</tr>
+{% endfor %}
+</table>
+<p><a class="btn" href="/graph?center=report:{{ report.id }}">view cluster graph</a></p>
+{% endblock %}

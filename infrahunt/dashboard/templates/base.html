@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}infrahunt{% endblock %}</title>
+<style>
+:root { --bg:#0f1419; --panel:#171d24; --line:#2a3441; --fg:#d6dde6; --dim:#8b98a5; --acc:#4fa3ff;
+        --ok:#38b26e; --warn:#e0a63f; --bad:#e05d5d; --faint:#5c6773; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,sans-serif; }
+nav { display:flex; gap:2px; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line);
+      position:sticky; top:0; flex-wrap:wrap; z-index:5; }
+nav a { color:var(--dim); text-decoration:none; padding:5px 11px; border-radius:6px; }
+nav a:hover, nav a.on { color:var(--fg); background:var(--line); }
+nav .brand { color:var(--acc); font-weight:700; padding:5px 11px 5px 0; }
+nav .counts { margin-left:auto; color:var(--faint); padding:5px 0; font-size:12px; }
+main { padding:20px 24px; max-width:1280px; margin:0 auto; }
+h1 { font-size:20px; margin:.2em 0 .6em; } h2 { font-size:16px; margin:1.2em 0 .5em; color:var(--acc); }
+table { border-collapse:collapse; width:100%; margin:.5em 0 1.2em; }
+th { text-align:left; color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+th,td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:hover td { background:rgba(79,163,255,.05); }
+a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11.5px; border:1px solid var(--line); color:var(--dim); }
+.badge.high { color:var(--ok); border-color:var(--ok); } .badge.medium { color:var(--warn); border-color:var(--warn); }
+.badge.low, .badge.faint { color:var(--faint); }
+.badge.attacker_controlled { color:var(--bad); border-color:var(--bad); }
+.badge.compromised_third_party { color:var(--warn); border-color:var(--warn); }
+.badge.operator_artifact { color:var(--acc); border-color:var(--acc); }
+.badge.ambiguous, .badge.benign { color:var(--faint); }
+.badge.keep { color:var(--ok); border-color:var(--ok); } .badge.drop { color:var(--faint); } .badge.hold { color:var(--warn); border-color:var(--warn); }
+.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+.dim { color:var(--dim); } .small { font-size:12px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:0 0 14px; }
+.evidence { border-left:2px solid var(--line); margin:4px 0 4px 6px; padding:2px 10px; color:var(--dim); font-size:12.5px; }
+button, .btn { background:var(--line); border:1px solid var(--faint); color:var(--fg); border-radius:6px; padding:4px 12px; cursor:pointer; font-size:12.5px; }
+button:hover { border-color:var(--acc); }
+form.inline { display:inline; }
+.notice { border:1px solid var(--warn); border-radius:8px; padding:8px 14px; color:var(--warn); margin-bottom:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+input[type=text] { background:var(--bg); border:1px solid var(--line); color:var(--fg); border-radius:6px; padding:5px 10px; }
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">infrahunt</span>
+  <a href="/" {% if request.url.path == '/' %}class="on"{% endif %}>Runs</a>
+  <a href="/reports" {% if request.url.path.startswith('/reports') %}class="on"{% endif %}>Reports</a>
+  <a href="/findings" {% if request.url.path.startswith('/findings') %}class="on"{% endif %}>Findings</a>
+  <a href="/unattributed" {% if request.url.path.startswith('/unattributed') %}class="on"{% endif %}>New infra</a>
+  <a href="/leads" {% if request.url.path.startswith('/leads') %}class="on"{% endif %}>Leads</a>
+  <a href="/hypotheses" {% if request.url.path.startswith('/hypotheses') %}class="on"{% endif %}>Hypotheses</a>
+  <a href="/graph" {% if request.url.path.startswith('/graph') %}class="on"{% endif %}>Graph</a>
+  <a href="/budget" {% if request.url.path.startswith('/budget') %}class="on"{% endif %}>Budget</a>
+  <a href="/methods" {% if request.url.path.startswith('/methods') %}class="on"{% endif %}>Methods</a>
+  <span class="counts">{{ counts.nodes }} nodes · {{ counts.edges }} edges · {{ counts.leads }} leads{% if counts.burns %} · <span style="color:var(--bad)">{{ counts.burns }} burns</span>{% endif %}</span>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

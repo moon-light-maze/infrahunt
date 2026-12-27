@@ -1,0 +1,186 @@
+# Curated technical threat-intelligence sources.
+#
+# Only feeds that regularly publish TTPs, campaign analysis and technical IOCs.
+# Every fetched item still passes the quality gate (sources/quality.py), so a
+# marketing post from one of these feeds is discarded with a logged score.
+#
+# fields: name, url, kind (rss|api), weight (prior on report quality, 0-1),
+#         include_keywords (optional: keep only entries whose tags/title/summary match one),
+#         exclude_keywords (optional)
+
+feeds:
+  # ---- vendor research teams ----
+  - name: Unit 42 (Palo Alto Networks)
+    url: https://unit42.paloaltonetworks.com/feed/
+    kind: rss
+    weight: 0.9
+  - name: Google Threat Intelligence / Mandiant
+    url: https://cloud.google.com/blog/topics/threat-intelligence/rss/
+    kind: rss
+    weight: 0.9
+  - name: Microsoft Threat Intelligence
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+    kind: rss
+    weight: 0.8
+    include_keywords: ["threat intelligence", "threat actor", "campaign", "malware", "ransomware", "espionage", "attack"]
+  - name: Cisco Talos
+    url: https://blog.talosintelligence.com/rss/
+    kind: rss
+    weight: 0.85
+  - name: Kaspersky Securelist
+    url: https://securelist.com/feed/
+    kind: rss
+    weight: 0.85
+  - name: ESET WeLiveSecurity
+    url: https://www.welivesecurity.com/en/rss/feed/
+    kind: rss
+    weight: 0.75
+    include_keywords: ["research", "apt", "malware", "campaign", "eset research", "backdoor", "espionage"]
+  - name: SentinelLabs
+    url: https://www.sentinelone.com/labs/feed/
+    kind: rss
+    weight: 0.85
+  - name: Check Point Research
+    url: https://research.checkpoint.com/feed/
+    kind: rss
+    weight: 0.85
+  - name: Trend Micro Research
+    url: https://www.trendmicro.com/en_us/research.rss
+    kind: rss
+    weight: 0.75
+  - name: Elastic Security Labs
+    url: https://www.elastic.co/security-labs/rss/feed.xml
+    kind: rss
+    weight: 0.8
+  - name: Proofpoint Threat Insight
+    url: https://www.proofpoint.com/us/rss.xml
+    kind: rss
+    weight: 0.75
+    include_keywords: ["threat insight", "threat research", "ta5", "ta4", "campaign", "malware", "phishing"]
+  - name: CrowdStrike
+    url: https://www.crowdstrike.com/blog/feed/
+    kind: rss
+    weight: 0.65
+    include_keywords: ["threat", "adversary", "intel", "malware", "campaign", "spider", "bear", "panda", "kitten", "chollima"]
+  - name: Zscaler ThreatLabz
+    url: https://www.zscaler.com/blogs/feeds/security-research
+    kind: rss
+    weight: 0.8
+  - name: Fortinet FortiGuard Labs
+    url: https://www.fortinet.com/blog/threat-research/rss
+    kind: rss
+    weight: 0.75
+  - name: Recorded Future Insikt Group
+    url: https://www.recordedfuture.com/feed
+    kind: rss
+    weight: 0.75
+    include_keywords: ["insikt", "research", "threat", "campaign", "infrastructure", "malware"]
+  - name: Sekoia.io TDR
+    url: https://blog.sekoia.io/feed/
+    kind: rss
+    weight: 0.85
+  - name: Volexity
+    url: https://www.volexity.com/feed/
+    kind: rss
+    weight: 0.9
+  - name: Group-IB
+    url: https://www.group-ib.com/blog/rss/
+    kind: rss
+    weight: 0.75
+  - name: HarfangLab Inside the Lab
+    url: https://harfanglab.io/insidethelab/feed/
+    kind: rss
+    weight: 0.85
+  - name: Cyble Research
+    url: https://cyble.com/blog/feed/
+    kind: rss
+    weight: 0.65
+  - name: Intrinsec CTI
+    url: https://www.intrinsec.com/feed/
+    kind: rss
+    weight: 0.75
+
+  # ---- infrastructure-focused researchers (most relevant for pivoting) ----
+  - name: Lumen Black Lotus Labs
+    url: https://blog.lumen.com/feed/
+    kind: rss
+    weight: 0.9
+    include_keywords: ["black lotus labs", "botnet", "router", "c2", "malware", "campaign", "infrastructure"]
+  - name: Team Cymru
+    url: https://www.team-cymru.com/blog-feed.xml
+    kind: rss
+    weight: 0.85
+  - name: Censys Research
+    url: https://censys.com/blog/feed
+    kind: rss
+    weight: 0.8
+    include_keywords: ["c2", "threat", "infrastructure", "malware", "hunt", "campaign", "fingerprint", "jarm", "ja4"]
+  - name: Hunt.io
+    url: https://hunt.io/rss.xml
+    kind: rss
+    weight: 0.9
+  - name: Silent Push
+    url: https://www.silentpush.com/blog/feed/
+    kind: rss
+    weight: 0.85
+  - name: DomainTools Research
+    url: https://www.domaintools.com/feed/
+    kind: rss
+    weight: 0.75
+    include_keywords: ["research", "threat", "infrastructure", "campaign", "domain", "phishing", "malware"]
+  - name: Infoblox Threat Intel
+    url: https://blogs.infoblox.com/feed/
+    kind: rss
+    weight: 0.8
+    include_keywords: ["threat intel", "dns", "actor", "campaign", "malware", "proxy", "tds"]
+  - name: Bitsight TRACE
+    url: https://www.bitsight.com/blog/rss.xml
+    kind: rss
+    weight: 0.7
+    include_keywords: ["trace", "botnet", "malware", "c2", "fast flux", "campaign", "research"]
+  - name: Spur
+    url: https://spur.us/blog/feed/
+    kind: rss
+    weight: 0.7
+  - name: Synthient Research
+    url: https://www.synthient.com/blog/rss.xml
+    kind: rss
+    weight: 0.75
+  - name: Validin
+    url: https://www.validin.com/blog/index.xml
+    kind: rss
+    weight: 0.8
+  - name: Embee Research
+    url: https://embee-research.ghost.io/rss/
+    kind: rss
+    weight: 0.85
+  - name: Michael Koczwara
+    url: https://michaelkoczwara.medium.com/feed
+    kind: rss
+    weight: 0.85
+
+  # ---- government / CERT advisories ----
+  - name: CISA Cybersecurity Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    kind: rss
+    weight: 0.8
+    include_keywords: ["#StopRansomware", "advisory", "aa2", "apt", "threat actor", "malware analysis"]
+  - name: CERT-UA
+    url: https://cert.gov.ua/api/articles/rss
+    kind: rss
+    weight: 0.85
+  - name: NCSC UK Reports
+    url: https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml
+    kind: rss
+    weight: 0.7
+  - name: CERT-FR
+    url: https://www.cert.ssi.gouv.fr/feed/
+    kind: rss
+    weight: 0.7
+    include_keywords: ["cti", "menace", "campagne", "rapport"]
+
+  # ---- structured aggregators (API) — used for cross-report overlap, not as primary text ----
+  - name: ORKL
+    url: https://orkl.eu/api/v1/library/entries
+    kind: api
+    weight: 0.7

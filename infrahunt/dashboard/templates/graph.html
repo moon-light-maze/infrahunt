@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}graph{% endblock %}
+{% block content %}
+<h1>Graph explorer</h1>
+<form method="get" action="/graph" style="margin-bottom:10px;">
+  <input type="text" name="center" value="{{ center }}" placeholder="center node id, e.g. domain:example.com or report:abc123" size="50">
+  <input type="text" name="hops" value="{{ hops }}" size="3">
+  <button type="submit">load</button>
+  <span class="small dim">node colors: red=attacker · orange=compromised 3rd party · blue=artifact · grey=ambiguous/benign · edge width = confidence</span>
+</form>
+<div id="cy" style="height:640px; border:1px solid var(--line); border-radius:8px; background:var(--panel);"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<script>
+fetch("/api/graph?center={{ center|urlencode }}&hops={{ hops }}").then(r => r.json()).then(data => {
+  const colors = {attacker_controlled:"#e05d5d", compromised_third_party:"#e0a63f", operator_artifact:"#4fa3ff",
+                  ambiguous:"#5c6773", benign:"#3a4450"};
+  const cy = cytoscape({
+    container: document.getElementById("cy"),
+    elements: data,
+    style: [
+      {selector: "node", style: {
+        "label": "data(label)", "font-size": "9px", "color": "#d6dde6",
+        "background-color": ele => colors[ele.data("ownership")] || "#5c6773",
+        "width": ele => 12 + 18 * (ele.data("confidence") || 0),
+        "height": ele => 12 + 18 * (ele.data("confidence") || 0),
+        "border-width": ele => ele.data("status") === "confirmed" ? 3 : (ele.data("status") === "seed" ? 2 : 0),
+        "border-color": "#38b26e"}},
+      {selector: "edge", style: {
+        "width": ele => 0.5 + 3 * (ele.data("confidence") || 0),
+        "line-color": "#2a3441", "curve-style": "bezier",
+        "target-arrow-shape": "triangle", "target-arrow-color": "#2a3441", "arrow-scale": 0.7,
+        "label": "data(relation)", "font-size": "7px", "color": "#8b98a5", "text-rotation": "autorotate"}}
+    ],
+    layout: {name: "cose", animate: false, nodeRepulsion: 12000, idealEdgeLength: 90}
+  });
+  cy.on("tap", "node", evt => { window.location = "/node/" + encodeURIComponent(evt.target.id()); });
+});
+</script>
+{% endblock %}

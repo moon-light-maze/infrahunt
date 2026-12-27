@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}run {{ run.id }}{% endblock %}
+{% block content %}
+<h1>Run {{ run.id }} {% if run.active %}<span class="badge medium">active mode</span>{% else %}<span class="badge">passive</span>{% endif %}</h1>
+<div class="card">
+  <div><span class="dim">started</span> {{ run.started }} · <span class="dim">finished</span> {{ run.finished or "…" }}</div>
+  <div><span class="dim">input reports</span> {% for rid in run.reports %}<a class="mono" href="/reports/{{ rid }}">{{ rid }}</a> {% endfor %}</div>
+</div>
+<h2>Outcome</h2>
+<table>
+<tr><th>candidates</th><th>corroborated nodes</th><th>edges</th><th>artifacts</th><th>new leads</th><th>promoted leads</th><th>benign</th><th>discounted signals</th></tr>
+<tr>
+  <td>{{ run.stats.get('candidates',0) }}</td><td>{{ run.stats.get('written_nodes',0) }}</td>
+  <td>{{ run.stats.get('written_edges',0) }}</td><td>{{ run.stats.get('artifacts',0) }}</td>
+  <td>{{ run.stats.get('leads_new',0) }}</td><td>{{ run.stats.get('promoted_leads',0) }}</td>
+  <td>{{ run.stats.get('benign',0) }}</td><td>{{ run.stats.get('discounted',0) }}</td>
+</tr>
+</table>
+{% if run.stats.get('ownership') %}
+<h2>Ownership after run</h2>
+<div class="card">{% for k, v in run.stats.ownership.items() %}<span class="badge {{ k }}">{{ k }}: {{ v }}</span> {% endfor %}</div>
+{% endif %}
+{% if run.stats.get('provider_skips') %}
+<h2>Provider skips (budget / keys)</h2>
+<table><tr><th>provider</th><th>skips</th><th>last reason</th></tr>
+{% for p, n in run.stats.provider_skips.items() %}
+<tr><td>{{ p }}</td><td>{{ n }}</td><td class="small dim">{{ run.stats.get('skip_reasons', {}).get(p, '') }}</td></tr>
+{% endfor %}</table>
+{% endif %}
+{% if run.stats.get('reactivated') %}
+<div class="notice">Dormant infrastructure reactivated: {% for n in run.stats.reactivated %}<a class="mono" href="/node/{{ n }}">{{ n }}</a> {% endfor %}</div>
+{% endif %}
+<h2>Log</h2>
+<div class="card mono small" style="max-height:420px; overflow:auto;">
+{% for line in run.log %}<div>{{ line }}</div>{% endfor %}
+</div>
+{% endblock %}

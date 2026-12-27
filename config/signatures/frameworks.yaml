@@ -1,0 +1,63 @@
+# Documented default artifacts of known C2 frameworks — the cheap, high-yield first pass.
+# A hit here is a framework *label*, not a verdict; corroborate with a second signal.
+#
+# This file ships EMPTY of fingerprint values on purpose: default-listener JARM/JA4S values
+# are version-specific and go stale, so populate them from the community-maintained lists
+# you trust, and refresh periodically. Good starting points:
+#   - "C2 JARM" lists on GitHub (e.g. cedowens/C2-JARM, carbonblack community lists)
+#   - FoxIO JA4+ database (github.com/FoxIO-LLC/ja4) for JA4S/JA4X samples
+#   - ThreatFox tags per family (the framework_defaults worker also queries these live)
+#   - Vendor write-ups (Unit 42 Malleable C2 research, Censys/Hunt.io framework tag docs)
+#
+# Schema per entry:
+#   name:           framework name (matches ThreatFox malware_printable where possible)
+#   jarm:           list of default-listener JARM values
+#   ja4s:           list of default-listener JA4S values
+#   default_ports:  ports the framework ships listening on
+#   cert_serials:   known default certificate serial numbers (hex, no colons)
+#   cert_subjects:  distinctive default cert subject substrings
+#   reference:      where the values came from (URL or note)
+
+frameworks:
+  - name: Cobalt Strike
+    jarm: []
+    ja4s: []
+    default_ports: [50050]
+    cert_serials: []
+    cert_subjects: ["Major Cobalt Strike"]
+    reference: "populate from community C2-JARM lists; default team-server port 50050 is public knowledge"
+  - name: Sliver
+    jarm: []
+    ja4s: []
+    default_ports: [31337, 8888]
+    cert_serials: []
+    cert_subjects: []
+    reference: "JA4X is the strong pivot for Sliver (cert values are randomized, generation is not)"
+  - name: Havoc
+    jarm: []
+    ja4s: []
+    default_ports: [40056]
+    cert_serials: []
+    cert_subjects: []
+    reference: ""
+  - name: Mythic
+    jarm: []
+    ja4s: []
+    default_ports: [7443]
+    cert_serials: []
+    cert_subjects: []
+    reference: ""
+  - name: Brute Ratel C4
+    jarm: []
+    ja4s: []
+    default_ports: []
+    cert_serials: []
+    cert_subjects: []
+    reference: ""
+  - name: Metasploit
+    jarm: []
+    ja4s: []
+    default_ports: [4444]
+    cert_serials: []
+    cert_subjects: []
+    reference: ""

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}methods{% endblock %}
+{% block content %}
+<h1>Methods</h1>
+<h2>Implemented workers</h2>
+<table>
+<tr><th>worker</th><th>technique</th><th>signal class</th><th>applies to</th><th>vantage</th><th>what it does</th></tr>
+{% for w in workers %}
+<tr>
+  <td class="mono">{{ w.name }}</td>
+  <td>{{ w.technique }}</td>
+  <td><span class="badge">{{ w.signal_class }}</span></td>
+  <td class="small">{{ w.applies_to|join(", ") }}</td>
+  <td>{% if w.passive %}<span class="badge high">passive</span>{% else %}<span class="badge medium">active</span>{% endif %}</td>
+  <td class="small dim">{{ w.description }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Additional / suggested techniques</h2>
+<div class="card small dim">Free or open techniques worth considering (some partially implemented, some future work,
+some requiring a vantage this system doesn't have).</div>
+<table>
+<tr><th>technique</th><th>signal</th><th>status / note</th></tr>
+{% for e in extras %}
+<tr>
+  <td>{{ e.technique }}</td>
+  <td><span class="badge">{{ e.signal_class }}</span></td>
+  <td class="small dim">{{ e.description }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Method notes</h2>
+<div class="card small">
+<p><b>Two-signal rule.</b> A shared fingerprint alone is a lead; a shared fingerprint plus independent evidence
+(certificate lineage, registration habit, HTTP profile) is an edge. Hosting/aggregator signals never corroborate alone,
+and signals landing on shared CDN/hyperscaler infrastructure are discounted.</p>
+<p><b>Confidence decays.</b> Edge confidence = sensor weight × corroboration bonus × half-life decay per claim type
+(days for relay addresses, weeks for domain→server, months for cert-structure→tool). Faded nodes retire; a retired
+node coming back is flagged as reactivated pre-positioned infrastructure.</p>
+<p><b>Ownership gates publishing.</b> Only attacker-controlled and operator-artifact nodes export. Compromised
+third-party devices (relays, victim routers) and ambiguous nodes stay in the dashboard for analysis but never leave it.</p>
+</div>
+{% endblock %}

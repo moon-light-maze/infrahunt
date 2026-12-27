@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}new infrastructure{% endblock %}
+{% block content %}
+<h1>New / unattributed infrastructure</h1>
+<div class="card small dim">Corroborated nodes with no graph path to any input report's actor — possible new activity
+found while pivoting. Cross-report context (OTX pulses / ORKL) appears on each node's detail page.</div>
+<table>
+<tr><th>node</th><th>type</th><th>ownership</th><th>status</th><th>confidence</th><th>first seen</th></tr>
+{% for n in nodes %}
+<tr>
+  <td class="mono"><a href="/node/{{ n.id }}">{{ n.value }}</a></td>
+  <td class="small">{{ n.type }}</td>
+  <td><span class="badge {{ n.ownership }}">{{ n.ownership }}</span></td>
+  <td>{{ n.status }}</td>
+  <td><span class="badge {{ n.label }}">{{ "%.2f"|format(n.confidence) }}</span></td>
+  <td class="small dim">{{ n.first_seen }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="dim">None.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

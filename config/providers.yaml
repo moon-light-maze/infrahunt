@@ -1,0 +1,144 @@
+# External data sources and their free-tier budgets.
+#
+# limits: hard caps enforced by the quota ledger (calls per rolling minute / UTC day / UTC month).
+# Values are conservative defaults for free tiers as of 2026-09 — VERIFY against each
+# provider's current terms and adjust. Keyless services get a polite min_interval only.
+# cache_ttl_hours: how long a response is reused before the provider is asked again.
+
+providers:
+  # ---------- keyless ----------
+  crtsh:
+    requires_key: false
+    min_interval_s: 2.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 20 }
+    notes: "Certificate Transparency search (crt.sh). No key; be polite."
+  internetdb:
+    requires_key: false
+    min_interval_s: 1.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 40 }
+    notes: "Shodan InternetDB: open ports, hostnames, CPEs, tags per IP. No key."
+  mnemonic_pdns:
+    requires_key: false
+    min_interval_s: 1.5
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 30 }
+    notes: "Mnemonic PassiveDNS. No key."
+  rdap:
+    requires_key: false
+    min_interval_s: 1.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: minute, calls: 30 }
+    notes: "RDAP via rdap.org bootstrap redirector."
+  cymru:
+    requires_key: false
+    min_interval_s: 1.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: minute, calls: 30 }
+    notes: "Team Cymru IP->ASN (DNS-based lookup)."
+  ripestat:
+    requires_key: false
+    min_interval_s: 1.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: minute, calls: 30 }
+    notes: "RIPEstat Data API: prefixes, AS overview, abuse contacts."
+  wayback:
+    requires_key: false
+    min_interval_s: 2.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: minute, calls: 15 }
+    notes: "Internet Archive CDX API — page history for redirectors."
+  orkl:
+    requires_key: false
+    min_interval_s: 1.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 30 }
+    notes: "ORKL open CTI report library — cross-report overlap."
+  threatfox:
+    requires_key: true
+    key_env: ABUSECH_AUTH_KEY
+    min_interval_s: 1.0
+    cache_ttl_hours: 24
+    limits:
+      - { window: minute, calls: 20 }
+    notes: "abuse.ch ThreatFox — IOCs tagged by malware family/C2 framework. Free Auth-Key required."
+
+  # ---------- keyed, free tier ----------
+  virustotal:
+    requires_key: true
+    key_env: VT_API_KEY
+    min_interval_s: 15.5
+    cache_ttl_hours: 168
+    limits:
+      - { window: minute, calls: 4 }
+      - { window: day, calls: 480 }
+      - { window: month, calls: 15000 }
+    notes: "VirusTotal public API: 4/min, 500/day. Used for JARM, HTTPS cert, passive DNS relations."
+  otx:
+    requires_key: true
+    key_env: OTX_API_KEY
+    min_interval_s: 1.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 30 }
+      - { window: day, calls: 5000 }
+    notes: "AlienVault OTX: passive DNS, pulses, URL lists."
+  censys:
+    requires_key: true
+    key_env: CENSYS_API_TOKEN
+    min_interval_s: 2.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: day, calls: 15 }
+      - { window: month, calls: 200 }
+    notes: "Censys Community tier — small monthly search allowance; reserve for fingerprint pivots."
+  netlas:
+    requires_key: true
+    key_env: NETLAS_API_KEY
+    min_interval_s: 2.0
+    cache_ttl_hours: 168
+    limits:
+      - { window: day, calls: 40 }
+    notes: "Netlas community: ~50 requests/day."
+  urlscan:
+    requires_key: true
+    key_env: URLSCAN_API_KEY
+    min_interval_s: 2.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: minute, calls: 20 }
+      - { window: day, calls: 800 }
+    notes: "urlscan.io search API (free tier). Used for redirector profiling: title, favicon, body hash, redirects."
+  validin:
+    requires_key: true
+    key_env: VALIDIN_API_KEY
+    min_interval_s: 2.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: day, calls: 40 }
+    notes: "Validin community tier — passive DNS, host/cert pivots."
+  securitytrails:
+    requires_key: true
+    key_env: SECURITYTRAILS_API_KEY
+    min_interval_s: 2.0
+    cache_ttl_hours: 336
+    limits:
+      - { window: month, calls: 45 }
+    notes: "SecurityTrails free: 50/month. Reserved for high-value passive DNS pivots."
+  greynoise:
+    requires_key: true
+    key_env: GREYNOISE_API_KEY
+    min_interval_s: 1.0
+    cache_ttl_hours: 72
+    limits:
+      - { window: day, calls: 45 }
+    notes: "GreyNoise Community API — scanner/benign classification for IPs."

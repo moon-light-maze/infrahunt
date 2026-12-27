@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}hypotheses{% endblock %}
+{% block content %}
+<h1>Hypotheses <span class="dim small">saved generators: statement + query + measured precision</span></h1>
+
+{% if burns %}
+<h2>Open burns</h2>
+{% for b in burns %}
+<div class="notice">
+  <b>{{ b.hypothesis_id }}</b> (actor {{ b.actor }}) stopped hitting — last hit {{ b.last_hit_at }}.<br>
+  <span class="small">stable attributes across held nodes: <span class="mono">{{ b.stable_attributes }}</span></span><br>
+  <span class="small">{{ b.suggested_hypothesis }}</span>
+</div>
+{% endfor %}
+{% endif %}
+
+<table>
+<tr><th>id</th><th>actor</th><th>statement</th><th>workers</th><th>v</th><th>runs</th><th>candidates</th><th>corroborated</th><th>precision</th><th>backtest</th><th>last hit</th></tr>
+{% for h in hypotheses %}
+<tr {% if h.auto %}style="opacity:.6"{% endif %}>
+  <td class="mono small">{{ h.id[:48] }}</td>
+  <td class="small">{{ h.actor or "—" }}</td>
+  <td class="small">{{ h.statement[:80] }}</td>
+  <td class="small">{{ h.workers|join(",") }}</td>
+  <td>{{ h.version }}</td>
+  <td>{{ h.runs }}</td>
+  <td>{{ h.candidates }}</td>
+  <td>{{ h.corroborated }}</td>
+  <td>{% if h.precision is not none %}<span class="badge {% if h.precision >= 0.5 %}high{% elif h.precision >= 0.2 %}medium{% else %}faint{% endif %}">{{ h.precision }}</span>{% else %}—{% endif %}</td>
+  <td>{{ h.backtest if h.backtest is not none else "—" }}</td>
+  <td class="small dim">{{ h.last_hit_at or "—" }}</td>
+</tr>
+{% endfor %}
+</table>
+<div class="card small dim">Author analyst hypotheses as YAML in <span class="mono">hypotheses/</span>; backtest with
+<span class="mono">infrahunt hypothesis backtest &lt;id&gt;</span> before running forward. Auto rows are per-seed defaults.</div>
+{% endblock %}

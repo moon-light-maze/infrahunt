@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ node.id }}{% endblock %}
+{% block content %}
+<h1 class="mono">{{ node.value }} <span class="dim small">({{ node.type }})</span></h1>
+<div class="card">
+  <span class="badge {{ node.ownership }}">{{ node.ownership }}</span>
+  <span class="badge {{ node.label }}">confidence {{ "%.2f"|format(node.confidence) }} ({{ node.label }})</span>
+  <span class="badge">{{ node.status }}</span>
+  {% if node.tier %}<span class="badge">tier {{ node.tier }}</span>{% endif %}
+  <div class="small dim" style="margin-top:6px;">first seen {{ node.first_seen }} · last seen {{ node.last_seen }}</div>
+  {% if node.attrs.get('ownership_reason') %}<div class="small" style="margin-top:4px;"><span class="dim">why this ownership:</span> {{ node.attrs.ownership_reason }}</div>{% endif %}
+  {% if node.attrs.get('benign_reason') %}<div class="small"><span class="dim">why benign:</span> {{ node.attrs.benign_reason }}</div>{% endif %}
+  {% if node.attrs.get('role') %}<div class="small"><span class="dim">seed role:</span> {{ node.attrs.role }}</div>{% endif %}
+  <div style="margin-top:10px;">
+    <form class="inline" method="post" action="/node/{{ node.id }}/confirm"><button>confirm (analyst)</button></form>
+    <form class="inline" method="post" action="/node/{{ node.id }}/benign"><button>mark benign</button></form>
+    <a class="btn" href="/graph?center={{ node.id|urlencode }}">graph from here</a>
+  </div>
+</div>
+{% if node.attrs %}
+<h2>Attributes</h2>
+<div class="card mono small">{% for k, v in node.attrs.items() if k not in ("ownership_reason","benign_reason") %}<div><span class="dim">{{ k }}</span> = {{ v }}</div>{% endfor %}</div>
+{% endif %}
+<h2>Edges & evidence <span class="dim small">why this node is in the graph</span></h2>
+{% for e in node.edges %}
+<div class="card">
+  <div>
+    <span class="mono">{{ node.id }}</span> <b>{{ e.direction }} {{ e.relation }} {{ e.direction }}</b>
+    <a class="mono" href="/node/{{ e.other|urlencode }}">{{ e.other }}</a>
+    <span class="badge">{{ e.signal }}</span>
+    <span class="badge {% if e.confidence >= 0.5 %}high{% elif e.confidence >= 0.25 %}medium{% else %}faint{% endif %}">{{ e.confidence }}</span>
+    <span class="badge">{{ e.sensor }}</span>
+  </div>
+  <div class="small dim">first {{ e.first_seen }} · last {{ e.last_seen }}
+    {% if e.report %} · report <a href="/reports/{{ e.report }}">{{ e.report }}</a>{% endif %}
+    {% if e.hypothesis %} · hypothesis <span class="mono">{{ e.hypothesis[:40] }}</span>{% endif %}</div>
+  {% for ev in e.evidence %}<div class="evidence">{{ ev.summary }} <span class="dim">[{{ ev.provider }}/{{ ev.worker }}, {{ ev.observed }}]</span></div>{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

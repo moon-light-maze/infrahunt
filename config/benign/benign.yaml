@@ -1,0 +1,170 @@
+# Benign / shared-infrastructure classification inputs (filter/benign.py).
+# Extend freely. Everything matched here is recorded as benign_reference (excluded, with a
+# stated reason) or, for shared hosting, has its hosting/dns signals discounted.
+
+# Well-known internet research scanners (announced ranges). Small illustrative set — add the
+# providers you see in your own data. GreyNoise (if keyed) catches most of the rest live.
+scanner_cidrs:
+  - 198.20.69.0/24      # Shodan (historical)
+  - 198.20.70.0/24
+  - 66.240.192.0/24     # Shodan
+  - 71.6.128.0/17       # Shodan / census
+  - 80.82.77.0/24       # Rapid7 / Shodan-adjacent
+  - 162.142.125.0/24    # Censys
+  - 167.94.138.0/24     # Censys
+  - 167.94.145.0/24     # Censys
+  - 167.248.133.0/24    # Censys
+  - 199.45.154.0/24     # Censys
+  - 206.168.34.0/24     # Censys
+  - 192.35.168.0/23     # Censys/Univ. Michigan
+  - 74.120.14.0/24      # BinaryEdge
+  - 185.163.109.0/24    # Onyphe
+
+scanner_asns:
+  - AS398324   # Censys
+  - AS398722   # Censys
+  - AS20473    # Vultr (used by many scanners) -- treat as shared, not scanner; left out of hard block
+
+# ASNs that host huge numbers of unrelated tenants: hosting/dns signals landing here are
+# discounted (not counted toward corroboration), never auto-blocked.
+shared_hosting_asns:
+  - AS13335   # Cloudflare
+  - AS16509   # Amazon AWS
+  - AS14618   # Amazon AWS
+  - AS15169   # Google
+  - AS396982  # Google Cloud
+  - AS8075    # Microsoft
+  - AS8068    # Microsoft
+  - AS20940   # Akamai
+  - AS16625   # Akamai
+  - AS54113   # Fastly
+  - AS13414   # Twitter
+  - AS32934   # Meta
+  - AS14061   # DigitalOcean
+  - AS16276   # OVH
+  - AS24940   # Hetzner
+  - AS20473   # Vultr / Choopa
+  - AS63949   # Akamai/Linode
+  - AS14907   # Wikimedia
+  - AS22612   # Namecheap hosting
+  - AS26496   # GoDaddy
+  - AS39572   # AdvancedHosting
+  - AS197695  # Reg.ru
+
+# Domains that are references, vendors, sandboxes, or telemetry — never adversary infra.
+benign_domains:
+  - google.com
+  - gstatic.com
+  - googleapis.com
+  - microsoft.com
+  - windowsupdate.com
+  - apple.com
+  - cloudflare.com
+  - amazonaws.com
+  - akamai.net
+  - akamaiedge.net
+  - fastly.net
+  - digicert.com
+  - letsencrypt.org
+  - sectigo.com
+  - mozilla.org
+  - github.com
+  - githubusercontent.com
+  - virustotal.com
+  - shodan.io
+  - censys.io
+  - urlscan.io
+  - abuse.ch
+  - any.run
+  - hybrid-analysis.com
+  - joesandbox.com
+  - tria.ge
+  - mitre.org
+  - cisa.gov
+  - w3.org
+  - schema.org
+  - bit.ly
+
+# Suffixes where the registrable domain is a shared platform: the tenant may be malicious but
+# the base domain is not the owner. Signals discounted; the specific FQDN can still be a lead.
+benign_suffixes:
+  - .cloudfront.net
+  - .amazonaws.com
+  - .azureedge.net
+  - .windows.net
+  - .googleusercontent.com
+  - .github.io
+  - .githubusercontent.com
+  - .web.app
+  - .firebaseapp.com
+  - .herokuapp.com
+  - .vercel.app
+  - .netlify.app
+  - .pages.dev
+  - .workers.dev
+  - .trycloudflare.com
+  - .ngrok.io
+  - .ngrok-free.app
+  - .r2.dev
+  - .blob.core.windows.net
+  - .sharepoint.com
+  - .fastly.net
+  - .akamaized.net
+
+# Substrings in an AS holder name that mark residential/ISP vs. hosting networks.
+residential_keywords:
+  - telecom
+  - broadband
+  - cable
+  - dsl
+  - fiber
+  - fibre
+  - wireless
+  - mobile
+  - communications
+  - isp
+  - residential
+  - net provider
+  - telefon
+  - telkom
+  - vodafone
+  - orange
+  - comcast
+  - spectrum
+  - verizon
+  - at&t
+  - deutsche telekom
+  - kpn
+  - china unicom
+  - china telecom
+  - china mobile
+  - bharti
+  - jio
+
+hosting_keywords:
+  - hosting
+  - datacenter
+  - data center
+  - data-center
+  - server
+  - cloud
+  - vps
+  - dedicated
+  - colocation
+  - colo
+  - llc
+  - ltd
+  - digitalocean
+  - linode
+  - vultr
+  - hetzner
+  - ovh
+  - leaseweb
+  - choopa
+  - contabo
+  - m247
+  - amazon
+  - google
+  - microsoft
+  - alibaba
+  - tencent

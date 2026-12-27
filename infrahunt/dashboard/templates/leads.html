@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}leads{% endblock %}
+{% block content %}
+<h1>Leads <span class="dim small">single-signal candidates, held for corroboration — retested every run</span></h1>
+<table>
+<tr><th>candidate</th><th>via</th><th>relation</th><th>signal</th><th>provider</th><th>summary</th><th>retests</th><th></th></tr>
+{% for l in leads %}
+<tr>
+  <td class="mono">{{ l.node }}</td>
+  <td class="mono small"><a href="/node/{{ l.via }}">{{ l.via }}</a></td>
+  <td class="small">{{ l.relation }}</td>
+  <td><span class="badge">{{ l.signal }}</span></td>
+  <td class="small">{{ l.provider }}</td>
+  <td class="small dim">{{ l.summary }}</td>
+  <td>{{ l.retests }}</td>
+  <td><form class="inline" method="post" action="/leads/{{ l.id }}/dismiss"><button>dismiss</button></form></td>
+</tr>
+{% else %}
+<tr><td colspan="8" class="dim">No held leads.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

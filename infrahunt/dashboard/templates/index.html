@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}infrahunt — runs{% endblock %}
+{% block content %}
+<h1>Runs</h1>
+{% if not runs %}
+<div class="card">No runs yet. Pipeline: <span class="mono">infrahunt report add &lt;url&gt;</span> →
+<span class="mono">infrahunt extract &lt;id&gt;</span> → <span class="mono">/triage-iocs &lt;id&gt;</span> in Claude Code →
+<span class="mono">infrahunt seeds load &lt;id&gt;</span> → <span class="mono">infrahunt run --report &lt;id&gt;</span></div>
+{% endif %}
+<table>
+<tr><th>id</th><th>started</th><th>reports</th><th>mode</th><th>corroborated</th><th>edges</th><th>leads</th><th>benign</th><th>skips</th></tr>
+{% for r in runs %}
+<tr>
+  <td><a href="/runs/{{ r.id }}">{{ r.id }}</a></td>
+  <td class="small dim">{{ r.started }}</td>
+  <td>{% for rid in r.reports %}<a class="mono" href="/reports/{{ rid }}">{{ rid }}</a> {% endfor %}</td>
+  <td>{% if r.active %}<span class="badge medium">active</span>{% else %}<span class="badge">passive</span>{% endif %}</td>
+  <td>{{ r.stats.get('written_nodes', 0) }}</td>
+  <td>{{ r.stats.get('written_edges', 0) }}</td>
+  <td>{{ r.stats.get('leads_new', 0) }}</td>
+  <td>{{ r.stats.get('benign', 0) }}</td>
+  <td class="small dim">{{ r.stats.get('provider_skips', {}) }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

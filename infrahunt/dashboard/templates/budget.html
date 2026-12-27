@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}budget{% endblock %}
+{% block content %}
+<h1>Free-tier budget</h1>
+<div class="card small dim">Every provider call is ledgered. Cached responses cost nothing; calls that would breach a
+window limit are skipped and shown here, so you can see what the budget left on the table.</div>
+<table>
+<tr><th>provider</th><th>key</th><th>state</th><th>windows (used / limit)</th><th>live calls</th><th>cache hits</th><th>skipped</th><th>notes</th></tr>
+{% for name, u in usage.items() %}
+<tr>
+  <td class="mono">{{ name }}</td>
+  <td>{{ "required" if u.requires_key else "none" }}</td>
+  <td>{% if not u.enabled %}<span class="badge">disabled</span>{% elif u.requires_key and not u.has_key %}<span class="badge medium">no key</span>{% else %}<span class="badge high">ready</span>{% endif %}</td>
+  <td class="small">{% for w in u.windows %}{{ w.window }}: {{ w.used }}/{{ w.limit }}{% if not loop.last %} · {% endif %}{% else %}polite rate only{% endfor %}</td>
+  <td>{{ u.live_total }}</td>
+  <td>{{ u.cached_total }}</td>
+  <td>{% if u.skipped_total %}<span class="badge medium">{{ u.skipped_total }}</span>{% else %}0{% endif %}</td>
+  <td class="small dim">{{ u.notes }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

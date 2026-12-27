@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<table>
+<tr><th>id</th><th>score</th><th>source</th><th>title</th><th>actors</th><th>extracted</th><th>triaged</th></tr>
+{% for r in reports %}
+<tr {% if not r.accepted %}style="opacity:.45"{% endif %}>
+  <td><a class="mono" href="/reports/{{ r.id }}">{{ r.id }}</a></td>
+  <td><span class="badge {% if r.quality_score >= 60 %}high{% elif r.quality_score >= 40 %}medium{% else %}faint{% endif %}">{{ r.quality_score }}</span></td>
+  <td class="small">{{ r.source }}</td>
+  <td>{{ r.title[:70] }}{% if not r.accepted %} <span class="badge">rejected</span>{% endif %}</td>
+  <td class="small">{{ r.actors|join(", ") }}</td>
+  <td>{{ "✓" if r.extracted_at else "—" }}</td>
+  <td>{{ "✓" if r.triaged_at else "—" }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
