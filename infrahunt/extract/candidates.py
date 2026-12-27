@@ -137,7 +137,7 @@ def extract(report_id: str) -> Path:
     text = registry.report_text(rep)
     if not text:
         raise RuntimeError(f"report {report_id} has no stored text")
-    refanged = iocextract.refang_data(text)
+    refanged = patterns.refang_text(text)
     headings = _headings_index(text)
 
     found: dict[str, set[str]] = defaultdict(set)

@@ -62,6 +62,26 @@ def looks_like_filename(domain: str) -> bool:
     return tld in FILENAME_TLDS
 
 
+_REFANG_RULES = [
+    (re.compile(r"\bhxxp(s?)(?=:|\[:\])", re.I), r"http\1"),
+    (re.compile(r"\[\.\]|\(\.\)|\{\.\}|\[dot\]|\\\.", re.I), "."),
+    (re.compile(r"\[:\]"), ":"),
+    (re.compile(r"\[/\]"), "/"),
+    (re.compile(r"\[@\]|\[at\]", re.I), "@"),
+]
+
+
+def refang_text(text: str) -> str:
+    """Refang a whole report, leaving whitespace untouched.
+
+    iocextract.refang_data() expects a single URL: urlparse strips newlines and tabs, which
+    glues indicators on neighbouring lines together ("192.0.2.1\\n192.0.2.2" -> "192.0.2.1192.0.2.2").
+    """
+    for rx, repl in _REFANG_RULES:
+        text = rx.sub(repl, text)
+    return text
+
+
 def defang_tolerant_regex(value: str) -> re.Pattern:
     """Match `value` as it might appear defanged in report text."""
     esc = re.escape(value)

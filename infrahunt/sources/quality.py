@@ -17,7 +17,7 @@ from . import aliases
 
 
 def _indicator_counts(text: str) -> dict[str, int]:
-    refanged = iocextract.refang_data(text)
+    refanged = patterns.refang_text(text)
     counts = {
         "ips": len(set(iocextract.extract_ipv4s(refanged, refang=True))),
         "urls": len(set(iocextract.extract_urls(refanged, refang=True))),
